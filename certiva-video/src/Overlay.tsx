@@ -23,23 +23,36 @@ const { fontFamily } = loadFont("normal", {
 // Actual video durations:
 // video1: 25.92 s = 778 f  | video2: 43.50 s = 1305 f | video3: 74.92 s = 2248 f
 // video4: 72.58 s = 2177 f | video5: 34.90 s = 1047 f  | video6: 29.12 s =  874 f
+// 5 transition cards × 90 f = 450 f  →  total: 8879 f (~4:55.97)
+const TRANSITION_DURATION = 90; // 3 s each
+
 const S1_START = 0;
-const S1_DURATION = 778; // 0:00 – 0:25.92
+const S1_DURATION = 778;
 
-const S2_START = 778;
-const S2_DURATION = 1305; // 0:25.92 – 1:09.42
+const T1_START = 778;   // after S1
 
-const S3_START = 2083;
-const S3_DURATION = 2248; // 1:09.42 – 2:24.33
+const S2_START = 868;
+const S2_DURATION = 1305;
 
-const S4_START = 4331;
-const S4_DURATION = 2177; // 2:24.33 – 3:36.90
+const T2_START = 2173;  // after S2
 
-const S5_START = 6508;
-const S5_DURATION = 1047; // 3:36.90 – 4:11.80
+const S3_START = 2263;
+const S3_DURATION = 2248;
 
-const S6_START = 7555;
-const S6_DURATION = 874; // 4:11.80 – 4:40.93
+const T3_START = 4511;  // after S3
+
+const S4_START = 4601;
+const S4_DURATION = 2177;
+
+const T4_START = 6778;  // after S4
+
+const S5_START = 6868;
+const S5_DURATION = 1047;
+
+const T5_START = 7915;  // after S5
+
+const S6_START = 8005;
+const S6_DURATION = 874;
 
 // ─── Logo watermark (present in every section) ───────────────────────────────
 const LogoWatermark: React.FC = () => (
@@ -50,8 +63,11 @@ const LogoWatermark: React.FC = () => (
       bottom: 20,
       right: 20,
       width: 120,
-      opacity: 0.9,
+      opacity: 1,
       zIndex: 100,
+      background: "white",
+      padding: 8,
+      borderRadius: 8,
       pointerEvents: "none",
     }}
   />
@@ -521,38 +537,106 @@ const Section6: React.FC = () => {
   );
 };
 
+// ─── Transition card ─────────────────────────────────────────────────────────
+interface TransitionCardProps {
+  text: string;
+}
+
+const TransitionCard: React.FC<TransitionCardProps> = ({ text }) => {
+  const frame = useCurrentFrame();
+
+  const opacity = interpolate(
+    frame,
+    [0, 20, 70, 90],
+    [0, 1, 1, 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+  );
+
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: "#000000",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <span
+        style={{
+          fontFamily,
+          fontSize: 60,
+          fontWeight: "700",
+          color: "#ffffff",
+          textAlign: "center",
+          maxWidth: 1400,
+          lineHeight: 1.3,
+          opacity,
+          padding: "0 80px",
+        }}
+      >
+        {text}
+      </span>
+    </AbsoluteFill>
+  );
+};
+
 // ─── Main composition ─────────────────────────────────────────────────────────
 export const CertivaPromo: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#000000" }}>
-    {/* Background music at 20% volume throughout */}
+    {/* Background music at 8% volume throughout */}
     <Audio src={staticFile("music.mp3")} volume={0.08} loop />
 
-    {/* Section 1 — 0:00–0:40 */}
+    {/* Section 1 */}
     <Sequence from={S1_START} durationInFrames={S1_DURATION}>
       <Section1 />
     </Sequence>
 
-    {/* Section 2 — 0:40–1:20 */}
+    {/* Transition 1 */}
+    <Sequence from={T1_START} durationInFrames={TRANSITION_DURATION}>
+      <TransitionCard text="¿Qué está pasando con los cursos online en Argentina?" />
+    </Sequence>
+
+    {/* Section 2 */}
     <Sequence from={S2_START} durationInFrames={S2_DURATION}>
       <Section2 />
     </Sequence>
 
-    {/* Section 3 — 1:20–2:30 */}
+    {/* Transition 2 */}
+    <Sequence from={T2_START} durationInFrames={TRANSITION_DURATION}>
+      <TransitionCard text="La solución" />
+    </Sequence>
+
+    {/* Section 3 */}
     <Sequence from={S3_START} durationInFrames={S3_DURATION}>
       <Section3 />
     </Sequence>
 
-    {/* Section 4 — 2:30–3:20 */}
+    {/* Transition 3 */}
+    <Sequence from={T3_START} durationInFrames={TRANSITION_DURATION}>
+      <TransitionCard text="Cómo trabajamos" />
+    </Sequence>
+
+    {/* Section 4 */}
     <Sequence from={S4_START} durationInFrames={S4_DURATION}>
       <Section4 />
     </Sequence>
 
-    {/* Section 5 — 3:20–4:00 */}
+    {/* Transition 4 */}
+    <Sequence from={T4_START} durationInFrames={TRANSITION_DURATION}>
+      <TransitionCard text="La prueba" />
+    </Sequence>
+
+    {/* Section 5 */}
     <Sequence from={S5_START} durationInFrames={S5_DURATION}>
       <Section5 />
     </Sequence>
 
-    {/* Section 6 — 4:00–4:30 */}
+    {/* Transition 5 */}
+    <Sequence from={T5_START} durationInFrames={TRANSITION_DURATION}>
+      <TransitionCard text="Tu próximo paso" />
+    </Sequence>
+
+    {/* Section 6 */}
     <Sequence from={S6_START} durationInFrames={S6_DURATION}>
       <Section6 />
     </Sequence>
