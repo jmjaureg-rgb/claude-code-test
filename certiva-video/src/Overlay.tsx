@@ -462,30 +462,18 @@ const Section5: React.FC = () => {
 };
 
 // ─── Section 6 ───────────────────────────────────────────────────────────────
-// Closing: URL, logo, navy ending with tagline.
+// Closing: video plays, then white screen with logo + contact info.
 const Section6: React.FC = () => {
   const frame = useCurrentFrame();
 
-  // certiva.academy URL: fades in over first second
-  const urlOpacity = interpolate(frame, [0, 30], [0, 1], {
+  // White closing screen: fades in at ~23 s, fully opaque at ~25 s
+  const closingOpacity = interpolate(frame, [694, 754], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // Navy overlay: starts at 694f (~23.1 s), fully opaque at 754f (~25.1 s)
-  const navyOpacity = interpolate(frame, [694, 754], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
-  // Centered logo: fades in on top of navy
-  const logoOpacity = interpolate(frame, [730, 800], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
-  // Tagline: fades in after logo
-  const taglineOpacity = interpolate(frame, [800, 860], [0, 1], {
+  // Logo + text: fade in once white bg is fully visible
+  const contentOpacity = interpolate(frame, [754, 820], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -496,88 +484,59 @@ const Section6: React.FC = () => {
       <Video
         src={staticFile("video6.mp4")}
         // eslint-disable-next-line @remotion/no-object-fit-on-media-video
-      style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
+        style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
       />
 
-      {/* certiva.academy URL – large, centered at bottom */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: 90,
-          left: 0,
-          right: 0,
-          textAlign: "center",
-          opacity: urlOpacity,
-          pointerEvents: "none",
-        }}
-      >
-        <span
-          style={{
-            fontFamily,
-            fontSize: 72,
-            fontWeight: "700",
-            color: "#ffffff",
-            textShadow: "0 2px 24px rgba(0,0,0,0.75)",
-            letterSpacing: "0.04em",
-          }}
-        >
-          certiva.academy
-        </span>
-      </div>
-
-      {/* Navy closing overlay (covers video + URL) */}
+      {/* White closing overlay */}
       <AbsoluteFill
         style={{
-          backgroundColor: "#1F4E79",
-          opacity: navyOpacity,
+          backgroundColor: "#ffffff",
+          opacity: closingOpacity,
           pointerEvents: "none",
         }}
       />
 
-      {/* Centered logo — rendered above navy */}
+      {/* Logo + contact info — centered on white screen */}
       <AbsoluteFill
         style={{
           display: "flex",
+          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          paddingBottom: 100,
-          opacity: logoOpacity,
+          opacity: contentOpacity,
           pointerEvents: "none",
         }}
       >
         <Img
           src={staticFile("logo.png")}
-          style={{ width: 320 }}
+          style={{ width: 300 }}
         />
-      </AbsoluteFill>
-
-      {/* Tagline — fades in below logo */}
-      <AbsoluteFill
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          paddingTop: 260,
-          opacity: taglineOpacity,
-          pointerEvents: "none",
-        }}
-      >
         <span
           style={{
             fontFamily,
-            fontSize: 40,
-            fontWeight: "600",
-            color: "#ffffff",
-            textAlign: "center",
-            maxWidth: 900,
-            lineHeight: 1.45,
+            fontSize: 48,
+            fontWeight: "700",
+            color: "#1F4E79",
+            marginTop: 32,
+            letterSpacing: "0.01em",
           }}
         >
-          Diseñamos, producimos y distribuimos cursos online
+          www.certiva.academy
+        </span>
+        <span
+          style={{
+            fontFamily,
+            fontSize: 28,
+            fontWeight: "400",
+            color: "#888888",
+            marginTop: 16,
+          }}
+        >
+          alianzas@certiva.academy
         </span>
       </AbsoluteFill>
 
-      <LogoWatermark />
+      {/* No logo watermark on the closing screen */}
     </AbsoluteFill>
   );
 };
