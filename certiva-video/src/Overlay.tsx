@@ -99,8 +99,8 @@ const TextCard: React.FC<TextCardProps> = ({ text, startFrame, holdDuration }) =
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const SLIDE_IN = 18; // 0.6 s
-  const FADE_OUT = 18; // 0.6 s
+  const SLIDE_IN = 30; // 1 s
+  const FADE_OUT = 30; // 1 s
   const TOTAL = SLIDE_IN + holdDuration + FADE_OUT;
 
   const localFrame = frame - startFrame;
@@ -156,10 +156,10 @@ const TextCard: React.FC<TextCardProps> = ({ text, startFrame, holdDuration }) =
 };
 
 // Global card frames → local (S2_START = 853):
-//   Card 1: global 1050 → local  197
-//   Card 2: global 1470 → local  617
-//   Card 3: global 2010 → local 1157
-// Each holds for 750 frames (25 s).
+//   Card 1: global 1050 → local  197  (ends global 1410 → local  557)
+//   Card 2: global 1470 → local  617  (ends global 1830 → local  977)
+//   Card 3: global 2010 → local 1157  (ends global 2370 → local 1517)
+// Each: 30f fade-in + 300f hold + 30f fade-out = 360f total.
 const SECTION2_CARDS: { text: string; localStart: number }[] = [
   { text: "Grabaciones en Zoom ≠ curso online", localStart: 197 },
   { text: "LMS mal configurado",                localStart: 617 },
@@ -174,7 +174,7 @@ const Section2: React.FC = () => (
       style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
     />
     {SECTION2_CARDS.map(({ text, localStart }) => (
-      <TextCard key={text} text={text} startFrame={localStart} holdDuration={750} />
+      <TextCard key={text} text={text} startFrame={localStart} holdDuration={300} />
     ))}
     <LogoWatermark />
   </AbsoluteFill>
@@ -214,9 +214,9 @@ const FullScreenImage: React.FC<FullScreenImageProps> = ({ src, startFrame, hold
 };
 
 // Global image frames → local (S3_START = 2248):
-//   Heygen.png: global 2970 → local  722, holds 600 f
-//   LW1.png:    global 3600 → local 1352, holds 600 f
-//   LW2.png:    global 4200 → local 1952, holds 500 f
+//   Heygen.png: global 2970→3270 → local  722, holdDuration 260 (300f total w/ 20f fades)
+//   LW1.png:    global 3600→3900 → local 1352, holdDuration 260
+//   LW2.png:    global 3900→4200 → local 1652, holdDuration 260
 // Avatar + title card at the start that fades in and out.
 const Section3: React.FC = () => {
   const frame = useCurrentFrame();
@@ -274,9 +274,9 @@ const Section3: React.FC = () => {
       </AbsoluteFill>
 
       {/* Full-screen image overlays */}
-      <FullScreenImage src="Heygen.png" startFrame={722}  holdDuration={600} />
-      <FullScreenImage src="LW1.png"    startFrame={1352} holdDuration={600} />
-      <FullScreenImage src="LW2.png"    startFrame={1952} holdDuration={500} />
+      <FullScreenImage src="Heygen.png" startFrame={722}  holdDuration={260} />
+      <FullScreenImage src="LW1.png"    startFrame={1352} holdDuration={260} />
+      <FullScreenImage src="LW2.png"    startFrame={1652} holdDuration={260} />
 
       <LogoWatermark />
     </AbsoluteFill>
@@ -358,16 +358,16 @@ const ProcessStep: React.FC<ProcessStepProps> = ({ label, startFrame, isLast }) 
 
 // Global step frames → local (S4_START = 4545):
 //   Step 1: global 4710 → local  165
-//   Step 2: global 5010 → local  465
-//   Step 3: global 5310 → local  765
-//   Step 4: global 5610 → local 1065
-//   Step 5: global 5910 → local 1365
+//   Step 2: global 5100 → local  555
+//   Step 3: global 5490 → local  945
+//   Step 4: global 5880 → local 1335
+//   Step 5: global 6180 → local 1635
 const PROCESS_STEPS: { label: string; localStart: number }[] = [
   { label: "1. Diagnóstico", localStart: 165 },
-  { label: "2. Contenido",   localStart: 465 },
-  { label: "3. Producción",  localStart: 765 },
-  { label: "4. Plataforma",  localStart: 1065 },
-  { label: "5. Lanzamiento", localStart: 1365 },
+  { label: "2. Contenido",   localStart: 555 },
+  { label: "3. Producción",  localStart: 945 },
+  { label: "4. Plataforma",  localStart: 1335 },
+  { label: "5. Lanzamiento", localStart: 1635 },
 ];
 
 const Section4: React.FC = () => (
