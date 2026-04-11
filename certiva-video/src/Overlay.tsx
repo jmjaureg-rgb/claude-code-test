@@ -20,23 +20,26 @@ const { fontFamily } = loadFont("normal", {
 });
 
 // ─── Section timing (frames @ 30 fps) ────────────────────────────────────────
+// Actual video durations:
+// video1: 25.92 s = 778 f  | video2: 43.50 s = 1305 f | video3: 74.92 s = 2248 f
+// video4: 72.58 s = 2177 f | video5: 34.90 s = 1047 f  | video6: 29.12 s =  874 f
 const S1_START = 0;
-const S1_DURATION = 1200; // 0:00 – 0:40
+const S1_DURATION = 778; // 0:00 – 0:25.92
 
-const S2_START = 1200;
-const S2_DURATION = 1200; // 0:40 – 1:20
+const S2_START = 778;
+const S2_DURATION = 1305; // 0:25.92 – 1:09.42
 
-const S3_START = 2400;
-const S3_DURATION = 2100; // 1:20 – 2:30
+const S3_START = 2083;
+const S3_DURATION = 2248; // 1:09.42 – 2:24.33
 
-const S4_START = 4500;
-const S4_DURATION = 1500; // 2:30 – 3:20
+const S4_START = 4331;
+const S4_DURATION = 2177; // 2:24.33 – 3:36.90
 
-const S5_START = 6000;
-const S5_DURATION = 1200; // 3:20 – 4:00
+const S5_START = 6508;
+const S5_DURATION = 1047; // 3:36.90 – 4:11.80
 
-const S6_START = 7200;
-const S6_DURATION = 900; // 4:00 – 4:30
+const S6_START = 7555;
+const S6_DURATION = 874; // 4:11.80 – 4:40.93
 
 // ─── Logo watermark (present in every section) ───────────────────────────────
 const LogoWatermark: React.FC = () => (
@@ -145,7 +148,7 @@ const SECTION2_CARDS = [
 ];
 
 const Section2: React.FC = () => {
-  const CARD_INTERVAL = 270; // ~9 s between cards; 4 × 270 = 1080 < 1200
+  const CARD_INTERVAL = 300; // ~10 s between cards; 4 × 300 = 1200 < 1305
 
   return (
     <AbsoluteFill>
@@ -408,20 +411,20 @@ const Section6: React.FC = () => {
     extrapolateRight: "clamp",
   });
 
-  // Navy overlay: starts at 720f (24 s), fully opaque at 800f
-  const navyOpacity = interpolate(frame, [720, 800], [0, 1], {
+  // Navy overlay: starts at 694f (~23.1 s), fully opaque at 754f (~25.1 s)
+  const navyOpacity = interpolate(frame, [694, 754], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // Centered logo: fades in on top of navy
-  const logoOpacity = interpolate(frame, [760, 840], [0, 1], {
+  const logoOpacity = interpolate(frame, [730, 800], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // Tagline: fades in after logo
-  const taglineOpacity = interpolate(frame, [830, 890], [0, 1], {
+  const taglineOpacity = interpolate(frame, [800, 860], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
