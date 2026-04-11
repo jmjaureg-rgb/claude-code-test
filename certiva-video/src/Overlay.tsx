@@ -208,9 +208,10 @@ const PipImage: React.FC<PipImageProps> = ({ src, startFrame, holdDuration }) =>
       src={staticFile(src)}
       style={{
         position: "absolute",
-        bottom: 60,
-        left: 60,
-        width: 400,
+        bottom: 40,
+        left: "50%",
+        transform: "translateX(-50%)",
+        width: 700,
         borderRadius: 8,
         boxShadow: "0 4px 32px rgba(0,0,0,0.65)",
         opacity,
