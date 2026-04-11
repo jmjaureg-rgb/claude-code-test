@@ -182,6 +182,45 @@ const Section2: React.FC = () => {
 };
 
 // ─── Section 3 ───────────────────────────────────────────────────────────────
+// Picture-in-picture image overlay for Section 3.
+interface PipImageProps {
+  src: string;
+  startFrame: number;
+  holdDuration: number;
+}
+
+const PipImage: React.FC<PipImageProps> = ({ src, startFrame, holdDuration }) => {
+  const frame = useCurrentFrame();
+  const FADE = 20;
+  const endFrame = startFrame + FADE + holdDuration + FADE;
+
+  if (frame < startFrame || frame > endFrame) return null;
+
+  const opacity = interpolate(
+    frame,
+    [startFrame, startFrame + FADE, startFrame + FADE + holdDuration, endFrame],
+    [0, 1, 1, 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+  );
+
+  return (
+    <Img
+      src={staticFile(src)}
+      style={{
+        position: "absolute",
+        bottom: 60,
+        left: 60,
+        width: 400,
+        borderRadius: 8,
+        boxShadow: "0 4px 32px rgba(0,0,0,0.65)",
+        opacity,
+        zIndex: 10,
+        pointerEvents: "none",
+      }}
+    />
+  );
+};
+
 // Avatar + title card at the start that fades in and out.
 const Section3: React.FC = () => {
   const frame = useCurrentFrame();
@@ -237,6 +276,12 @@ const Section3: React.FC = () => {
           </span>
         </div>
       </AbsoluteFill>
+
+      {/* Picture-in-picture screenshots — bottom-left */}
+      <PipImage src="LW1.png"     startFrame={200}  holdDuration={600} />
+      <PipImage src="LW2.png"     startFrame={900}  holdDuration={600} />
+      <PipImage src="Heygen.png"  startFrame={1600} holdDuration={500} />
+
       <LogoWatermark />
     </AbsoluteFill>
   );
