@@ -21,37 +21,37 @@ const { fontFamily } = loadFont("normal", {
 
 // ─── Section timing (frames @ 30 fps) ────────────────────────────────────────
 // Actual video durations:
-// video1: 25.44 s =  763 f  | video2: 43.50 s = 1305 f | video3: 73.56 s = 2207 f
+// video1: 23.44 s =  703 f  | video2: 43.50 s = 1305 f | video3: 73.56 s = 2207 f
 // video4: 71.76 s = 2153 f  | video5: 32.16 s =  965 f | video6: 28.23 s =  847 f
-// 5 transition cards × 90 f = 450 f  →  total: 8703 f (~4:50.1)
+// 5 transition cards × 90 f = 450 f  →  total: 8643 f (~4:48.1)
 const TRANSITION_DURATION = 90; // 3 s each
 
 const S1_START = 0;
-const S1_DURATION = 763;
+const S1_DURATION = 703;
 
-const T1_START = 763;   // after S1
+const T1_START = 703;   // after S1
 
-const S2_START = 853;
+const S2_START = 793;
 const S2_DURATION = 1305;
 
-const T2_START = 2158;  // after S2
+const T2_START = 2098;  // after S2
 
-const S3_START = 2248;
+const S3_START = 2188;
 const S3_DURATION = 2207;
 
-const T3_START = 4455;  // after S3
+const T3_START = 4395;  // after S3
 
-const S4_START = 4545;
+const S4_START = 4485;
 const S4_DURATION = 2153;
 
-const T4_START = 6698;  // after S4
+const T4_START = 6638;  // after S4
 
-const S5_START = 6788;
+const S5_START = 6728;
 const S5_DURATION = 965;
 
-const T5_START = 7753;  // after S5
+const T5_START = 7693;  // after S5
 
-const S6_START = 7843;
+const S6_START = 7783;
 const S6_DURATION = 847;
 
 // ─── Logo watermark (present in every section) ───────────────────────────────
@@ -62,8 +62,8 @@ const LogoWatermark: React.FC = () => (
       position: "absolute",
       bottom: 20,
       right: 20,
-      width: 140,
-      height: 60,
+      width: 200,
+      height: 90,
       objectFit: "contain" as const,
       objectPosition: "center",
       zIndex: 100,
