@@ -21,38 +21,38 @@ const { fontFamily } = loadFont("normal", {
 
 // ─── Section timing (frames @ 30 fps) ────────────────────────────────────────
 // Actual video durations:
-// video1: 25.92 s = 778 f  | video2: 43.50 s = 1305 f | video3: 74.92 s = 2248 f
-// video4: 72.58 s = 2177 f | video5: 34.90 s = 1047 f  | video6: 29.12 s =  874 f
-// 5 transition cards × 90 f = 450 f  →  total: 8879 f (~4:55.97)
+// video1: 25.44 s =  763 f  | video2: 43.50 s = 1305 f | video3: 73.56 s = 2207 f
+// video4: 71.76 s = 2153 f  | video5: 32.16 s =  965 f | video6: 28.23 s =  847 f
+// 5 transition cards × 90 f = 450 f  →  total: 8703 f (~4:50.1)
 const TRANSITION_DURATION = 90; // 3 s each
 
 const S1_START = 0;
-const S1_DURATION = 778;
+const S1_DURATION = 763;
 
-const T1_START = 778;   // after S1
+const T1_START = 763;   // after S1
 
-const S2_START = 868;
+const S2_START = 853;
 const S2_DURATION = 1305;
 
-const T2_START = 2173;  // after S2
+const T2_START = 2158;  // after S2
 
-const S3_START = 2263;
-const S3_DURATION = 2248;
+const S3_START = 2248;
+const S3_DURATION = 2207;
 
-const T3_START = 4511;  // after S3
+const T3_START = 4455;  // after S3
 
-const S4_START = 4601;
-const S4_DURATION = 2177;
+const S4_START = 4545;
+const S4_DURATION = 2153;
 
-const T4_START = 6778;  // after S4
+const T4_START = 6698;  // after S4
 
-const S5_START = 6868;
-const S5_DURATION = 1047;
+const S5_START = 6788;
+const S5_DURATION = 965;
 
-const T5_START = 7915;  // after S5
+const T5_START = 7753;  // after S5
 
-const S6_START = 8005;
-const S6_DURATION = 874;
+const S6_START = 7843;
+const S6_DURATION = 847;
 
 // ─── Logo watermark (present in every section) ───────────────────────────────
 const LogoWatermark: React.FC = () => (
@@ -466,14 +466,14 @@ const Section5: React.FC = () => {
 const Section6: React.FC = () => {
   const frame = useCurrentFrame();
 
-  // White closing screen: fades in at ~23 s, fully opaque at ~25 s
-  const closingOpacity = interpolate(frame, [694, 754], [0, 1], {
+  // White closing screen: fades in at ~22.4 s, fully opaque at ~24.4 s
+  const closingOpacity = interpolate(frame, [673, 731], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // Logo + text: fade in once white bg is fully visible
-  const contentOpacity = interpolate(frame, [754, 820], [0, 1], {
+  const contentOpacity = interpolate(frame, [731, 795], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
