@@ -47,11 +47,11 @@ const LogoWatermark: React.FC = () => (
     src={staticFile("logo.png")}
     style={{
       position: "absolute",
-      bottom: 40,
-      right: 40,
+      bottom: 20,
+      right: 20,
       width: 120,
-      opacity: 0.85,
-      mixBlendMode: "multiply",
+      opacity: 0.9,
+      zIndex: 100,
       pointerEvents: "none",
     }}
   />
@@ -525,7 +525,7 @@ const Section6: React.FC = () => {
 export const CertivaPromo: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#000000" }}>
     {/* Background music at 20% volume throughout */}
-    <Audio src={staticFile("music.mp3")} volume={0.2} loop />
+    <Audio src={staticFile("music.mp3")} volume={0.08} loop />
 
     {/* Section 1 — 0:00–0:40 */}
     <Sequence from={S1_START} durationInFrames={S1_DURATION}>
