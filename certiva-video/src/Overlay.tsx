@@ -62,7 +62,7 @@ const LogoWatermark: React.FC = () => (
       position: "absolute",
       bottom: 20,
       right: 20,
-      width: 120,
+      width: 180,
       opacity: 1,
       zIndex: 100,
       background: "white",
@@ -87,25 +87,24 @@ const Section1: React.FC = () => (
 );
 
 // ─── Section 2 ───────────────────────────────────────────────────────────────
-// Avatar + 4 text cards sliding in from left one by one.
+// Avatar + 3 text cards sliding in from left at specific frames.
 
 interface TextCardProps {
   text: string;
-  startFrame: number;
+  startFrame: number; // local frame within this section's Sequence
+  holdDuration: number;
 }
 
-const TextCard: React.FC<TextCardProps> = ({ text, startFrame }) => {
+const TextCard: React.FC<TextCardProps> = ({ text, startFrame, holdDuration }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
   const SLIDE_IN = 18; // 0.6 s
-  const HOLD = 120; // 4 s
   const FADE_OUT = 18; // 0.6 s
-  const TOTAL = SLIDE_IN + HOLD + FADE_OUT;
+  const TOTAL = SLIDE_IN + holdDuration + FADE_OUT;
 
   const localFrame = frame - startFrame;
 
-  // Don't render until this card's slot starts
   if (localFrame < 0 || localFrame > TOTAL) return null;
 
   const slideProgress = spring({
@@ -117,7 +116,7 @@ const TextCard: React.FC<TextCardProps> = ({ text, startFrame }) => {
 
   const opacity = interpolate(
     localFrame,
-    [0, SLIDE_IN, SLIDE_IN + HOLD, TOTAL],
+    [0, SLIDE_IN, SLIDE_IN + holdDuration, TOTAL],
     [0, 1, 1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
@@ -156,40 +155,40 @@ const TextCard: React.FC<TextCardProps> = ({ text, startFrame }) => {
   );
 };
 
-const SECTION2_CARDS = [
-  "Grabaciones en Zoom ≠ curso online",
-  "LMS mal configurado",
-  "Contenido que no se actualiza",
-  "Baja completitud",
+// Global card frames → local (S2_START = 853):
+//   Card 1: global 1050 → local  197
+//   Card 2: global 1470 → local  617
+//   Card 3: global 2010 → local 1157
+// Each holds for 750 frames (25 s).
+const SECTION2_CARDS: { text: string; localStart: number }[] = [
+  { text: "Grabaciones en Zoom ≠ curso online", localStart: 197 },
+  { text: "LMS mal configurado",                localStart: 617 },
+  { text: "Baja completitud",                   localStart: 1157 },
 ];
 
-const Section2: React.FC = () => {
-  const CARD_INTERVAL = 300; // ~10 s between cards; 4 × 300 = 1200 < 1305
-
-  return (
-    <AbsoluteFill>
-      <Video
-        src={staticFile("video2.mp4")}
-        // eslint-disable-next-line @remotion/no-object-fit-on-media-video
+const Section2: React.FC = () => (
+  <AbsoluteFill>
+    <Video
+      src={staticFile("video2.mp4")}
+      // eslint-disable-next-line @remotion/no-object-fit-on-media-video
       style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
-      />
-      {SECTION2_CARDS.map((text, i) => (
-        <TextCard key={text} text={text} startFrame={i * CARD_INTERVAL} />
-      ))}
-      <LogoWatermark />
-    </AbsoluteFill>
-  );
-};
+    />
+    {SECTION2_CARDS.map(({ text, localStart }) => (
+      <TextCard key={text} text={text} startFrame={localStart} holdDuration={750} />
+    ))}
+    <LogoWatermark />
+  </AbsoluteFill>
+);
 
 // ─── Section 3 ───────────────────────────────────────────────────────────────
-// Picture-in-picture image overlay for Section 3.
-interface PipImageProps {
+// Full-screen image overlay for Section 3.
+interface FullScreenImageProps {
   src: string;
-  startFrame: number;
+  startFrame: number; // local frame within this section's Sequence
   holdDuration: number;
 }
 
-const PipImage: React.FC<PipImageProps> = ({ src, startFrame, holdDuration }) => {
+const FullScreenImage: React.FC<FullScreenImageProps> = ({ src, startFrame, holdDuration }) => {
   const frame = useCurrentFrame();
   const FADE = 20;
   const endFrame = startFrame + FADE + holdDuration + FADE;
@@ -204,24 +203,20 @@ const PipImage: React.FC<PipImageProps> = ({ src, startFrame, holdDuration }) =>
   );
 
   return (
-    <Img
-      src={staticFile(src)}
-      style={{
-        position: "absolute",
-        bottom: 40,
-        left: "50%",
-        transform: "translateX(-50%)",
-        width: 700,
-        borderRadius: 8,
-        boxShadow: "0 4px 32px rgba(0,0,0,0.65)",
-        opacity,
-        zIndex: 10,
-        pointerEvents: "none",
-      }}
-    />
+    <AbsoluteFill style={{ opacity, zIndex: 10, pointerEvents: "none" }}>
+      <Img
+        src={staticFile(src)}
+        // eslint-disable-next-line @remotion/no-object-fit-on-media-video
+        style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
+      />
+    </AbsoluteFill>
   );
 };
 
+// Global image frames → local (S3_START = 2248):
+//   Heygen.png: global 2970 → local  722, holds 600 f
+//   LW1.png:    global 3600 → local 1352, holds 600 f
+//   LW2.png:    global 4200 → local 1952, holds 500 f
 // Avatar + title card at the start that fades in and out.
 const Section3: React.FC = () => {
   const frame = useCurrentFrame();
@@ -242,7 +237,7 @@ const Section3: React.FC = () => {
       <Video
         src={staticFile("video3.mp4")}
         // eslint-disable-next-line @remotion/no-object-fit-on-media-video
-      style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
+        style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
       />
       <AbsoluteFill
         style={{
@@ -278,10 +273,10 @@ const Section3: React.FC = () => {
         </div>
       </AbsoluteFill>
 
-      {/* Picture-in-picture screenshots — bottom-left */}
-      <PipImage src="LW1.png"     startFrame={200}  holdDuration={600} />
-      <PipImage src="LW2.png"     startFrame={900}  holdDuration={600} />
-      <PipImage src="Heygen.png"  startFrame={1600} holdDuration={500} />
+      {/* Full-screen image overlays */}
+      <FullScreenImage src="Heygen.png" startFrame={722}  holdDuration={600} />
+      <FullScreenImage src="LW1.png"    startFrame={1352} holdDuration={600} />
+      <FullScreenImage src="LW2.png"    startFrame={1952} holdDuration={500} />
 
       <LogoWatermark />
     </AbsoluteFill>
@@ -289,20 +284,17 @@ const Section3: React.FC = () => {
 };
 
 // ─── Section 4 ───────────────────────────────────────────────────────────────
-// Avatar + 5-step process diagram animating in every 8 s.
+// Avatar + 5-step process diagram animating in at specific frames.
 
 interface ProcessStepProps {
   label: string;
-  index: number;
+  startFrame: number; // local frame within this section's Sequence
   isLast: boolean;
 }
 
-const ProcessStep: React.FC<ProcessStepProps> = ({ label, index, isLast }) => {
+const ProcessStep: React.FC<ProcessStepProps> = ({ label, startFrame, isLast }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-
-  const STEP_INTERVAL = 240; // 8 s
-  const startFrame = index * STEP_INTERVAL;
 
   const progress = spring({
     fps,
@@ -364,12 +356,18 @@ const ProcessStep: React.FC<ProcessStepProps> = ({ label, index, isLast }) => {
   );
 };
 
-const PROCESS_STEPS = [
-  "1. Diagnóstico",
-  "2. Contenido",
-  "3. Producción",
-  "4. Plataforma",
-  "5. Lanzamiento",
+// Global step frames → local (S4_START = 4545):
+//   Step 1: global 4710 → local  165
+//   Step 2: global 5010 → local  465
+//   Step 3: global 5310 → local  765
+//   Step 4: global 5610 → local 1065
+//   Step 5: global 5910 → local 1365
+const PROCESS_STEPS: { label: string; localStart: number }[] = [
+  { label: "1. Diagnóstico", localStart: 165 },
+  { label: "2. Contenido",   localStart: 465 },
+  { label: "3. Producción",  localStart: 765 },
+  { label: "4. Plataforma",  localStart: 1065 },
+  { label: "5. Lanzamiento", localStart: 1365 },
 ];
 
 const Section4: React.FC = () => (
@@ -393,11 +391,11 @@ const Section4: React.FC = () => (
         pointerEvents: "none",
       }}
     >
-      {PROCESS_STEPS.map((step, i) => (
+      {PROCESS_STEPS.map(({ label, localStart }, i) => (
         <ProcessStep
-          key={step}
-          label={step}
-          index={i}
+          key={label}
+          label={label}
+          startFrame={localStart}
           isLast={i === PROCESS_STEPS.length - 1}
         />
       ))}
