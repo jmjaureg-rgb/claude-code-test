@@ -4,8 +4,8 @@ import {
   AbsoluteFill,
   Audio,
   Img,
+  OffthreadVideo,
   Sequence,
-  Video,
   interpolate,
   spring,
   staticFile,
@@ -73,9 +73,8 @@ const LogoWatermark: React.FC = () => (
 // ─── Section 1 ───────────────────────────────────────────────────────────────
 const Section1: React.FC = () => (
   <AbsoluteFill>
-    <Video
+    <OffthreadVideo
       src={staticFile("video1_1080p.mp4")}
-      // eslint-disable-next-line @remotion/no-object-fit-on-media-video
       style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
     />
     <LogoWatermark />
@@ -160,9 +159,8 @@ const SECTION2_CARDS: { text: string; localStart: number }[] = [
 
 const Section2: React.FC = () => (
   <AbsoluteFill>
-    <Video
+    <OffthreadVideo
       src={staticFile("video2_1080p.mp4")}
-      // eslint-disable-next-line @remotion/no-object-fit-on-media-video
       style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
     />
     {SECTION2_CARDS.map(({ text, localStart }) => (
@@ -197,7 +195,6 @@ const FullScreenImage: React.FC<FullScreenImageProps> = ({ src, startFrame, hold
     <AbsoluteFill style={{ opacity, zIndex: 10, pointerEvents: "none" }}>
       <Img
         src={staticFile(src)}
-        // eslint-disable-next-line @remotion/no-object-fit-on-media-video
         style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
       />
     </AbsoluteFill>
@@ -210,9 +207,8 @@ const FullScreenImage: React.FC<FullScreenImageProps> = ({ src, startFrame, hold
 //   LW2.png: global 1600 → local 344, hold 200f
 const Section3: React.FC = () => (
   <AbsoluteFill>
-    <Video
+    <OffthreadVideo
       src={staticFile("video3_1080p.mp4")}
-      // eslint-disable-next-line @remotion/no-object-fit-on-media-video
       style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
     />
     <FullScreenImage src="LW1.png" startFrame={94}  holdDuration={400} />
@@ -225,9 +221,8 @@ const Section3: React.FC = () => (
 // Avatar only — no image overlays
 const Section3En: React.FC = () => (
   <AbsoluteFill>
-    <Video
+    <OffthreadVideo
       src={staticFile("video3ingles_1080p.mp4")}
-      // eslint-disable-next-line @remotion/no-object-fit-on-media-video
       style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
     />
     <LogoWatermark />
@@ -237,9 +232,8 @@ const Section3En: React.FC = () => (
 // ─── Section 4 ───────────────────────────────────────────────────────────────
 const Section4: React.FC = () => (
   <AbsoluteFill>
-    <Video
+    <OffthreadVideo
       src={staticFile("video4_1080p.mp4")}
-      // eslint-disable-next-line @remotion/no-object-fit-on-media-video
       style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
     />
     <LogoWatermark />
@@ -264,9 +258,8 @@ const Section5: React.FC = () => {
 
   return (
     <AbsoluteFill>
-      <Video
+      <OffthreadVideo
         src={staticFile("video5_1080p.mp4")}
-        // eslint-disable-next-line @remotion/no-object-fit-on-media-video
         style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
       />
       <div
