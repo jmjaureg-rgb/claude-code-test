@@ -260,7 +260,7 @@ const CornerLogo: React.FC<CornerLogoProps> = ({ src, startFrame, top = 40, righ
         position: "absolute",
         top,
         right,
-        width: 120,
+        width: 240,
         height: "auto" as const,
         opacity,
         zIndex: 50,
@@ -278,7 +278,7 @@ const Section4: React.FC = () => (
       style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
     />
     <CornerLogo src="google.png"   startFrame={168} top={40}  right={40} />
-    <CornerLogo src="coursera.png" startFrame={168} top={180} right={40} />
+    <CornerLogo src="coursera.png" startFrame={168} top={220} right={40} />
     <LogoWatermark />
   </AbsoluteFill>
 );
