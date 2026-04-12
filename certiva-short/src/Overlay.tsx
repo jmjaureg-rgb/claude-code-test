@@ -342,6 +342,56 @@ const TransitionCard: React.FC<TransitionCardProps> = ({ text }) => {
   );
 };
 
+// ─── Closing screen ───────────────────────────────────────────────────────────
+const ClosingScreen: React.FC = () => {
+  const frame = useCurrentFrame();
+
+  const opacity = interpolate(frame, [0, 30], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#ffffff" }}>
+      <AbsoluteFill
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          opacity,
+          pointerEvents: "none",
+        }}
+      >
+        <Img src={staticFile("logo.png")} style={{ width: 300 }} />
+        <span
+          style={{
+            fontFamily,
+            fontSize: 48,
+            fontWeight: "700",
+            color: "#1F4E79",
+            marginTop: 32,
+            letterSpacing: "0.01em",
+          }}
+        >
+          www.certiva.academy
+        </span>
+        <span
+          style={{
+            fontFamily,
+            fontSize: 28,
+            fontWeight: "400",
+            color: "#888888",
+            marginTop: 16,
+          }}
+        >
+          alianzas@certiva.academy
+        </span>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
 // ─── Main composition ─────────────────────────────────────────────────────────
 export const CertivaShort: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#000000" }}>
@@ -400,6 +450,11 @@ export const CertivaShort: React.FC = () => (
     {/* Section 5 */}
     <Sequence from={S5_START} durationInFrames={S5_DURATION}>
       <Section5 />
+    </Sequence>
+
+    {/* Closing screen */}
+    <Sequence from={3699} durationInFrames={150}>
+      <ClosingScreen />
     </Sequence>
   </AbsoluteFill>
 );
