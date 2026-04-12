@@ -7,7 +7,7 @@
 import { Config } from "@remotion/cli/config";
 import { enableTailwind } from '@remotion/tailwind-v4';
 
-Config.setVideoImageFormat("png");
-Config.setPixelFormat("yuva444p10le");
-Config.setCodec("prores");
+Config.setVideoImageFormat("jpeg");
+Config.setCodec("h264");
+Config.setPixelFormat("yuv420p");
 Config.overrideWebpackConfig(enableTailwind);
