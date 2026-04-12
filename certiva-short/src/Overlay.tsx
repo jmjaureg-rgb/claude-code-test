@@ -61,15 +61,10 @@ const LogoWatermark: React.FC = () => (
       position: "absolute",
       bottom: 20,
       right: 20,
-      width: 200,
-      height: 90,
-      objectFit: "contain" as const,
-      objectPosition: "center",
+      width: 180,
+      height: "auto" as const,
+      opacity: 0.95,
       zIndex: 100,
-      background: "white",
-      padding: 8,
-      borderRadius: 8,
-      opacity: 1,
       pointerEvents: "none",
     }}
   />
@@ -98,8 +93,8 @@ const TextCard: React.FC<TextCardProps> = ({ text, startFrame, holdDuration }) =
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const SLIDE_IN = 30;
-  const FADE_OUT = 30;
+  const SLIDE_IN = 20;
+  const FADE_OUT = 20;
   const TOTAL = SLIDE_IN + holdDuration + FADE_OUT;
   const localFrame = frame - startFrame;
 
@@ -153,15 +148,14 @@ const TextCard: React.FC<TextCardProps> = ({ text, startFrame, holdDuration }) =
   );
 };
 
-// Global card frames → local (S2_START = 635):
-//   Frame 700 → local  65
-//   Frame 820 → local 185
-//   Frame 940 → local 305
-// Each: 30f fade-in + 200f hold + 30f fade-out = 260f total
+// Card timing: 20f fade-in + 180f hold + 20f fade-out = 220f total, no overlap
+//   Card 1: local  65–285
+//   Card 2: local 295–515
+//   Card 3: local 525–745
 const SECTION2_CARDS: { text: string; localStart: number }[] = [
   { text: "Plataformas mal configuradas", localStart: 65 },
-  { text: "Videos sin estructura",        localStart: 185 },
-  { text: "Baja completitud",             localStart: 305 },
+  { text: "Videos sin estructura",        localStart: 295 },
+  { text: "Baja completitud",             localStart: 525 },
 ];
 
 const Section2: React.FC = () => (
@@ -172,7 +166,7 @@ const Section2: React.FC = () => (
       style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
     />
     {SECTION2_CARDS.map(({ text, localStart }) => (
-      <TextCard key={text} text={text} startFrame={localStart} holdDuration={200} />
+      <TextCard key={text} text={text} startFrame={localStart} holdDuration={180} />
     ))}
     <LogoWatermark />
   </AbsoluteFill>
@@ -228,8 +222,7 @@ const Section3: React.FC = () => (
 );
 
 // ─── Section 3 English ────────────────────────────────────────────────────────
-// Global image frames → local (S3EN_START = 1901):
-//   Heygen.png: global 1980 → local 79, hold 350f
+// Avatar only — no image overlays
 const Section3En: React.FC = () => (
   <AbsoluteFill>
     <Video
@@ -237,7 +230,6 @@ const Section3En: React.FC = () => (
       // eslint-disable-next-line @remotion/no-object-fit-on-media-video
       style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
     />
-    <FullScreenImage src="Heygen.png" startFrame={79} holdDuration={350} />
     <LogoWatermark />
   </AbsoluteFill>
 );
