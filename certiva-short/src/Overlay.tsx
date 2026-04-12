@@ -92,8 +92,8 @@ const TextCard: React.FC<TextCardProps> = ({ text, startFrame, holdDuration }) =
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const SLIDE_IN = 20;
-  const FADE_OUT = 20;
+  const SLIDE_IN = 10;
+  const FADE_OUT = 10;
   const TOTAL = SLIDE_IN + holdDuration + FADE_OUT;
   const localFrame = frame - startFrame;
 
@@ -147,14 +147,15 @@ const TextCard: React.FC<TextCardProps> = ({ text, startFrame, holdDuration }) =
   );
 };
 
-// Card timing: 20f fade-in + 180f hold + 20f fade-out = 220f total, no overlap
-//   Card 1: local  65–285
-//   Card 2: local 295–515
-//   Card 3: local 525–745
+// Global card frames → local (S2_START = 635):
+//   Card 1: global  930–975 → local 295–340
+//   Card 2: global  990–1035 → local 355–400
+//   Card 3: global 1050–1095 → local 415–460
+// Each: 10f fade-in + 25f hold + 10f fade-out = 45f total
 const SECTION2_CARDS: { text: string; localStart: number }[] = [
-  { text: "Plataformas mal configuradas", localStart: 65 },
-  { text: "Videos sin estructura",        localStart: 295 },
-  { text: "Baja completitud",             localStart: 525 },
+  { text: "Plataformas mal configuradas", localStart: 295 },
+  { text: "Videos sin estructura",        localStart: 355 },
+  { text: "Cursos desactualizados",       localStart: 415 },
 ];
 
 const Section2: React.FC = () => (
@@ -164,7 +165,7 @@ const Section2: React.FC = () => (
       style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
     />
     {SECTION2_CARDS.map(({ text, localStart }) => (
-      <TextCard key={text} text={text} startFrame={localStart} holdDuration={180} />
+      <TextCard key={text} text={text} startFrame={localStart} holdDuration={25} />
     ))}
     <LogoWatermark />
   </AbsoluteFill>
@@ -202,17 +203,17 @@ const FullScreenImage: React.FC<FullScreenImageProps> = ({ src, startFrame, hold
 };
 
 // ─── Section 3 ───────────────────────────────────────────────────────────────
-// Global image frames → local (S3_START = 1256):
-//   LW1.png: global 1350 → local  94, hold 400f
-//   LW2.png: global 1600 → local 344, hold 200f
+// Images each 150f total (20f fade + 110f hold + 20f fade):
+//   LW1.png: local  94, ends at 244
+//   LW2.png: local 244, ends at 394
 const Section3: React.FC = () => (
   <AbsoluteFill>
     <OffthreadVideo
       src={staticFile("video3_1080p.mp4")}
       style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
     />
-    <FullScreenImage src="LW1.png" startFrame={94}  holdDuration={400} />
-    <FullScreenImage src="LW2.png" startFrame={344} holdDuration={200} />
+    <FullScreenImage src="LW1.png" startFrame={94}  holdDuration={110} />
+    <FullScreenImage src="LW2.png" startFrame={244} holdDuration={110} />
     <LogoWatermark />
   </AbsoluteFill>
 );
@@ -230,12 +231,54 @@ const Section3En: React.FC = () => (
 );
 
 // ─── Section 4 ───────────────────────────────────────────────────────────────
+// Corner logo overlay: fades in 0–20f, holds, fades out 130–150f of its local window.
+interface CornerLogoProps {
+  src: string;
+  startFrame: number; // local within Section4 Sequence
+  top?: number;
+  right?: number;
+}
+
+const CornerLogo: React.FC<CornerLogoProps> = ({ src, startFrame, top = 40, right = 40 }) => {
+  const frame = useCurrentFrame();
+  const DURATION = 150;
+  const endFrame = startFrame + DURATION;
+
+  if (frame < startFrame || frame > endFrame) return null;
+
+  const opacity = interpolate(
+    frame,
+    [startFrame, startFrame + 20, startFrame + 130, endFrame],
+    [0, 1, 1, 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+  );
+
+  return (
+    <Img
+      src={staticFile(src)}
+      style={{
+        position: "absolute",
+        top,
+        right,
+        width: 120,
+        height: "auto" as const,
+        opacity,
+        zIndex: 50,
+        pointerEvents: "none",
+      }}
+    />
+  );
+};
+
+// Global 2640 → local 168 (S4_START = 2472)
 const Section4: React.FC = () => (
   <AbsoluteFill>
     <OffthreadVideo
       src={staticFile("video4_1080p.mp4")}
       style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
     />
+    <CornerLogo src="google.png"   startFrame={168} top={40}  right={40} />
+    <CornerLogo src="coursera.png" startFrame={168} top={180} right={40} />
     <LogoWatermark />
   </AbsoluteFill>
 );
@@ -302,7 +345,7 @@ const TransitionCard: React.FC<TransitionCardProps> = ({ text }) => {
 
   const opacity = interpolate(
     frame,
-    [0, 20, 70, 90],
+    [0, 15, 75, 90],
     [0, 1, 1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
